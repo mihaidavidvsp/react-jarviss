@@ -1,0 +1,324 @@
+/* Main container */
+.chat-app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #f8f8f8;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden; 
+  position: relative; 
+}
+
+.chat-header {
+  background: linear-gradient(to right, #4a90e2, #7b68ee); /* Blue to purple gradient */
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  border-bottom-left-radius: 8px; 
+  border-bottom-right-radius: 8px;
+}
+
+.chat-header-title {
+  font-size: 28px;
+  font-weight: 700; 
+  letter-spacing: 0.05em; 
+  margin: 0;
+}
+
+.chat-header-subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+/* Chat messages area area */
+.chat-messages-display {
+  flex: 1; 
+  overflow-y: auto; 
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; 
+}
+
+
+.chat-welcome-message {
+  text-align: center;
+  color: #888;
+  margin-top: 40px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.chat-welcome-message-hint {
+  font-size: 14px;
+  margin-top: 8px;
+  color: #a0a0a0;
+}
+
+
+.message-row {
+  display: flex;
+  align-items: flex-start; 
+}
+
+.message-row-user {
+  justify-content: flex-end; 
+}
+
+.message-row-assistant {
+  justify-content: flex-start; 
+}
+
+/* Assistant Info Container (for avatar, name, and inline spinner) */
+.assistant-info-container {
+  display: flex;
+  flex-direction: column; 
+  align-items: center; 
+  margin-right: 10px; 
+  flex-shrink: 0; 
+  width: 40px; 
+  position: relative;
+}
+
+.assistant-avatar {
+  width: 36px; 
+  height: 36px;
+  border-radius: 50%; 
+  object-fit: cover; 
+  border: 2px solid #4a90e2; 
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.assistant-name {
+  font-size: 12px;
+  color: #555;
+  margin-top: 4px; 
+  font-weight: bold;
+}
+
+.loading-spinner-inline {
+  margin-top: 5px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner-inline svg {
+  width: 16px; 
+  height: 16px;
+  animation: spin 1s linear infinite;
+  color: #4a90e2; 
+}
+
+
+.message-bubble {
+  max-width: 75%; 
+  padding: 12px 18px;
+  border-radius: 20px; 
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); 
+  word-wrap: break-word; 
+  white-space: pre-wrap; 
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.message-bubble-user {
+  background-color: #007bff; 
+  color: white;
+  border-bottom-right-radius: 5px; 
+}
+
+.message-bubble-assistant {
+  background-color: #ffffff; 
+  color: #333;
+  border: 1px solid #e0e0e0; 
+  border-top-left-radius: 5px; 
+  border-bottom-left-radius: 20px; 
+}
+
+.message-bubble-error {
+  background-color: #ffebeb; 
+  color: #d9534f; 
+  border: 1px solid #f5c6cb;
+  font-weight: bold;
+}
+
+.message-content {
+  margin: 0; 
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.chat-input-area {
+  padding: 15px 20px;
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08); 
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+  border-top-left-radius: 8px; 
+  border-top-right-radius: 8px;
+}
+
+.chat-input-field {
+  flex: 1; 
+  padding: 12px 18px;
+  border: 1px solid #cccccc;
+  border-radius: 25px; 
+  font-size: 16px;
+  outline: none; 
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: #333;
+  background-color: #fcfcfc;
+}
+
+.chat-input-field::placeholder {
+  color: #999;
+}
+
+.chat-input-field:focus {
+  border-color: #007bff; 
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); 
+}
+
+.chat-input-field:disabled {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.chat-send-button {
+  background-color: #007bff; 
+  color: white;
+  padding: 12px; 
+  border: none;
+  border-radius: 50%; 
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.chat-send-button:hover {
+  background-color: #0056b3; 
+  transform: translateY(-2px); 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.chat-send-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.chat-send-button svg {
+  width: 20px; 
+  height: 20px;
+  stroke-width: 2; 
+}
+
+
+.chat-scroll-anchor {
+  height: 1px; 
+}
+
+
+.scroll-to-bottom-button {
+  position: absolute;
+  bottom: 100px; 
+  right: 20px; 
+  background-color: #4a90e2; 
+  color: white;
+  border: none;
+  border-radius: 50%; 
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s, transform 0.2s;
+  z-index: 10; 
+}
+
+.scroll-to-bottom-button:hover {
+  background-color: #357ABD; 
+  transform: translateY(-2px);
+}
+
+.scroll-to-bottom-button svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+/* src/App.css */
+/* Add these styles to the end of your existing App.css */
+.chat-microphone-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background-color: var(--input-bg-color);
+  color: var(--text-color);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  padding: 0;
+  flex-shrink: 0;
+  margin-right: 8px; /* Spacing between mic and input field */
+}
+
+.chat-microphone-button:hover:not(:disabled) {
+  background-color: var(--input-focus-color);
+  transform: scale(1.05);
+}
+
+.chat-microphone-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.chat-microphone-button.listening {
+  color: #ff5722; /* A vibrant color to indicate active listening */
+  background-color: #ff572222;
+  animation: pulse-listening 1.5s infinite;
+}
+
+/* Add an icon inside the button for visual clarity */
+.chat-microphone-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Simple pulse animation for the listening state */
+@keyframes pulse-listening {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 87, 34, 0.7);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 10px rgba(255, 87, 34, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 87, 34, 0);
+  }
+}
